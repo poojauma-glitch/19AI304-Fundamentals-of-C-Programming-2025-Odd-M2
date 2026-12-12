@@ -15,7 +15,7 @@
   
   The program should display the average marks up to two decimal places and the corresponding grade. 
   
-# Date : 
+# Date : 22/10/26
 # Aim:
  To build a C program that receives inputs for a student’s marks in three subjects, calculates the average, and determines the grade using nested if-else statements with safe floating-point comparisons.
 # Algorithm:
@@ -56,7 +56,47 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    float math, science, english, average;
+
+    printf("Enter marks in Math, Science and English: ");
+    scanf("%f %f %f", &math, &science, &english);
+
+    average = (math + science + english) / 3.0f;
+
+    printf("Average = %.2f\n", average);
+
+    if (average >= 90.0f)
+    {
+        printf("Grade A");
+    }
+    else
+    {
+        if (average >= 75.0f)
+        {
+            printf("Grade B");
+        }
+        else
+        {
+            if (average >= 50.0f)
+            {
+                printf("Grade C");
+            }
+            else
+            {
+                printf("Grade F");
+            }
+        }
+    }
+
+    return 0;
+}
 # Output:
+<img width="781" height="642" alt="image" src="https://github.com/user-attachments/assets/4d4c61f7-3ab5-47ed-a325-46a6ddc37b03" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +128,22 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    int number = 15, i;
+
+    for (i = 1; i <= 10; i++)
+    {
+        printf("%d x %d = %d\n", number, i, number * i);
+    }
+
+    return 0;
+}
 # Output:
+<img width="806" height="642" alt="image" src="https://github.com/user-attachments/assets/3792f951-20f6-45b9-a9bc-f8029c616db1" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -96,7 +151,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-2- Module 2 - FoC
 # Ex.No:8
   Develop a C program to check whether a given number is prime or not.
-# Date : 
+# Date : 22/10/26
 # Aim:
  To develop a C program that determines whether an input number is a prime number using a while loop.
 # Algorithm:
@@ -131,7 +186,46 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    int n, i = 2, f = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n <= 1)
+    {
+        f = 1;
+    }
+    else
+    {
+        while (i <= n / 2)
+        {
+            if (n % i == 0)
+            {
+                f = 1;
+                break;
+            }
+            i++;
+        }
+    }
+
+    if (f == 0)
+    {
+        printf("%d is a prime number", n);
+    }
+    else
+    {
+        printf("%d is not a prime number", n);
+    }
+
+    return 0;
+}
 # Output:
+<img width="786" height="619" alt="image" src="https://github.com/user-attachments/assets/7903d037-a8be-42f5-926b-4c0babd1befa" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -147,7 +241,7 @@ Thus, the program was implemented and executed successfully, and the required ou
  4   2  
  54321
  ```
-# Date : 
+# Date : 22/10/26
 # Aim:
  To build a C program that prints the required numeric pattern for a given value of n using nested loops.
 # Algorithm:
@@ -179,7 +273,46 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    int i, j, n = 5;
+
+    for (i = 1; i <= n; i++)
+    {
+        for (j = 1; j <= n; j++)
+        {
+            if (i == 1)
+            {
+                printf("%d", j);
+            }
+            else if (i == n)
+            {
+                printf("%d", n - j + 1);
+            }
+            else if (j == 1)
+            {
+                printf("%d", i);
+            }
+            else if (j == n)
+            {
+                printf("%d", n - i + 1);
+            }
+            else
+            {
+                printf(" ");
+            }
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
 # Output:
+<img width="853" height="657" alt="image" src="https://github.com/user-attachments/assets/0cc0716c-08eb-40b5-949d-6d100dbb740c" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
